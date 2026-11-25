@@ -6,7 +6,7 @@ export const company = {
   email: 'info@jptrader.in',
   phone: '+91 99947 75475',
   phoneHref: 'tel:+919994775475',
-  address: '26/C, Thangaraj Layout, East Shanmugapuran, Villupuram, Tamil Nadu, India.',
+  address: '26/C, Thangaraj Layout, East Shanmugapuram, Villupuram, Tamil Nadu, India 605602',
 };
 
 export const navLinks = [
