@@ -4,11 +4,11 @@ const focus = ['Software development', 'Mobile applications', 'QA & testing', 'D
 
 export default function About() {
   return (
-    <Section id="about" eyebrow="About JP Trader" title="One technology partner from idea to ongoing support">
+    <Section id="about" eyebrow="About JPTrader" title="One technology partner from idea to ongoing support">
       <div className="about">
         <div>
           <p>
-            JP Trader is a technology solutions provider based in Villupuram, Tamil Nadu. We build web
+            JPTrader is a technology solutions provider based in Villupuram, Tamil Nadu. We build web
             applications and iOS and Android apps, take them through deployment, and keep them secure and
             up to date after launch.
           </p>

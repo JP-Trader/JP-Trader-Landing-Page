@@ -1,0 +1,110 @@
+/* ===== Royal theme (loaded last) =====
+   Matches the R3 logo: deep royal navy, champagne gold, ivory.
+   Headings in Cormorant Garamond, small labels in Cinzel (the logo's lettering).
+   To go back to the blue theme, remove the royal.css import in main.tsx. */
+
+:root {
+  --navy-950: #060f1f;
+  --navy-900: #0b1a33;
+  --navy-800: #13284a;
+  /* the old "blue" tokens now carry gold, so every component that used them follows */
+  --blue-600: #c9a45c;
+  --blue-500: #d6b46f;
+  --blue-400: #e6cc8f;
+  --blue-50: #f7f1e6;
+  --gold-hi: #f7e7bd;
+  --gold: #d6b46f;
+  --gold-deep: #a67c34;
+  --ivory: #f7f1e6;
+  --gold-grad: linear-gradient(135deg, #f7e7bd 0%, #d6b46f 42%, #a67c34 72%, #ecd49a 100%);
+  --glass: rgba(247, 231, 189, .035);
+  --glass-line: rgba(214, 180, 111, .18);
+  --text: #cfc7b8;
+  --text-soft: #b3ab9c;
+}
+
+body { background: var(--navy-950); color: var(--text); }
+h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; color: var(--ivory); letter-spacing: -0.005em; }
+h3 { font-size: 1.3rem; }
+.hero h1 { font-size: clamp(2.7rem, 6.4vw, 5.1rem); line-height: 1.02; }
+a { color: var(--gold); }
+:focus-visible { outline-color: var(--gold); }
+::selection { background: rgba(214, 180, 111, .35); color: var(--ivory); }
+
+/* gold text, like the logo's wordmark */
+.grad { background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.progress { background: var(--gold-grad); }
+
+/* small labels: engraved capitals like the logo tagline */
+.eyebrow { font-family: 'Cinzel', Georgia, serif; font-weight: 600; letter-spacing: .3em; color: var(--gold); }
+
+/* header */
+.is-scrolled .header { background: rgba(6, 15, 31, .82); border-bottom-color: var(--glass-line); }
+.nav a:not(.btn) { color: #d9d1c1; }
+.nav a:not(.btn):hover { color: var(--gold-hi); }
+
+/* buttons: solid gold with navy text, or a fine gold outline */
+.btn--primary { background: var(--gold-grad); color: var(--navy-900); box-shadow: 0 10px 30px -12px rgba(214, 180, 111, .7); }
+.btn--primary:hover { background: linear-gradient(135deg, #fff1cc 0%, #e3c482 45%, #b88a3e 75%, #f3dfa8 100%); }
+.btn--ghost { background: rgba(247, 231, 189, .04); border-color: rgba(214, 180, 111, .55); color: var(--ivory); }
+.btn--ghost:hover { border-color: var(--gold); background: rgba(214, 180, 111, .1); }
+
+/* hero: warm gold light instead of blue aurora */
+.hero { background: var(--navy-950); }
+.aurora--a { background: radial-gradient(circle, rgba(214, 180, 111, .55), transparent 65%); opacity: .32; }
+.aurora--b { background: radial-gradient(circle, rgba(166, 124, 52, .6), transparent 65%); opacity: .26; }
+.hero__grid { background-image: linear-gradient(rgba(214, 180, 111, .11) 1px, transparent 1px), linear-gradient(90deg, rgba(214, 180, 111, .11) 1px, transparent 1px); }
+.hero__lead { color: var(--text); }
+
+/* services orbit */
+.orbit__halo { background: radial-gradient(circle, rgba(214, 180, 111, .3), transparent 65%); }
+.orbit__ring::before { background: var(--gold-hi); box-shadow: 0 0 12px var(--gold); }
+.orbit__node span { color: #efe6d2; background: rgba(11, 26, 51, .9); border-color: rgba(214, 180, 111, .28); }
+.orbit__node span:hover { border-color: var(--gold); background: rgba(166, 124, 52, .45); color: #fff; }
+.orbit__core { background: radial-gradient(circle at 50% 35%, #13284a, #0b1a33 70%); border-color: rgba(214, 180, 111, .45); box-shadow: 0 0 0 10px rgba(214, 180, 111, .06), 0 0 60px rgba(214, 180, 111, .28), 0 30px 60px -30px #000; }
+.orbit__mark { width: 62%; margin-bottom: .2rem; }
+.orbit__core small { color: var(--gold); font-family: 'Cinzel', Georgia, serif; letter-spacing: .12em; font-size: .6rem; }
+.mock__note { color: var(--text-soft); }
+
+/* sections */
+.section--light { background: var(--navy-950); }
+.section--tint { background: linear-gradient(180deg, #0b1a33, var(--navy-950)); }
+.section--dark { background: radial-gradient(900px 400px at 50% 0, rgba(214, 180, 111, .1), transparent 70%), #0b1a33; }
+.section__intro, .about, .card p, .steps p, .contact__list a, .contact__list span:not(.card__icon) { color: var(--text-soft); }
+.chips li { background: rgba(247, 231, 189, .04); border-color: var(--glass-line); color: #efe6d2; }
+
+/* cards: gold spotlight and hover */
+.card::before, .stack > li::before, .steps li::before { background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0), rgba(214, 180, 111, .16), transparent 70%); }
+.card:hover { border-color: rgba(214, 180, 111, .55); box-shadow: 0 20px 50px -24px rgba(214, 180, 111, .45); }
+.card__icon { background: linear-gradient(135deg, rgba(247, 231, 189, .16), rgba(166, 124, 52, .2)); color: var(--gold-hi); border-color: rgba(214, 180, 111, .3); }
+.steps__num { background: var(--gold-grad); color: var(--navy-900); box-shadow: 0 0 22px rgba(214, 180, 111, .45); font-family: 'Cinzel', Georgia, serif; }
+
+/* tech stack */
+.stack > li { background: rgba(247, 231, 189, .03); border-color: var(--glass-line); }
+.stack__tools li { color: #efe6d2; border-color: rgba(214, 180, 111, .2); }
+.stack__tools li::before { background: var(--gold); box-shadow: 0 0 8px rgba(214, 180, 111, .8); }
+.stack > li:hover .stack__tools li { border-color: rgba(214, 180, 111, .5); background: rgba(214, 180, 111, .1); }
+
+/* call to action */
+.cta { background: radial-gradient(700px 300px at 50% 120%, rgba(214, 180, 111, .32), transparent 70%), linear-gradient(135deg, #13284a, #0b1a33); }
+.cta p { color: var(--text); }
+
+/* contact form */
+.field label { color: #ece4d3; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 3px solid rgba(214, 180, 111, .3); border-color: var(--gold); }
+.contact__list strong { color: var(--ivory); }
+
+/* footer and mobile menu */
+.footer { background: #040a15; border-top-color: var(--glass-line); }
+@media (max-width: 860px) { .nav { background: #060f1f; } }
+
+/* footer text in warm ivory tones, gold on hover */
+.footer { color: #a49c8d; }
+.footer h3 { font-family: 'Cinzel', Georgia, serif; font-size: .85rem; letter-spacing: .18em; color: var(--gold); }
+.footer a { color: #d9d1c1; }
+.footer a:hover { color: var(--gold-hi); }
+.footer__legal { border-top-color: var(--glass-line); }
+
+/* CTA button: solid gold like the primary buttons */
+.btn--light { background: var(--gold-grad); color: var(--navy-900); box-shadow: 0 10px 30px -12px rgba(214, 180, 111, .7); }
+.btn--light:hover { background: linear-gradient(135deg, #fff1cc 0%, #e3c482 45%, #b88a3e 75%, #f3dfa8 100%); }

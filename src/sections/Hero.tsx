@@ -1,7 +1,7 @@
 import Icon from '../components/Icon';
 import { services, type Card } from '../data/site';
 
-/** Our services orbit the JP Trader core: the first three (what we build) inside, the rest outside. */
+/** Our services orbit the JPTrader core: the first three (what we build) inside, the rest outside. */
 const inner = services.slice(0, 3);
 const outer = services.slice(3);
 
@@ -39,7 +39,7 @@ export default function Hero() {
             Building Smart Applications. <span className="grad">Powering Digital Growth.</span>
           </h1>
           <p className="hero__lead">
-            JP Trader designs, builds, deploys and maintains web and mobile applications, backed by QA
+            JPTrader designs, builds, deploys and maintains web and mobile applications, backed by QA
             and DevOps solutions, and integrates AI agents that automate your everyday processes —
             with application security as a focus on every project.
           </p>
@@ -56,13 +56,7 @@ export default function Hero() {
             <Ring items={outer} className="orbit__ring--outer" start={-45} />
             <Ring items={inner} className="orbit__ring--inner" start={-90} />
             <div className="orbit__core">
-              <svg viewBox="13 21 74 58" className="orbit__mark">
-                <g transform="translate(-1.5 0)">
-                  <rect x="22" y="22" width="10" height="10" fill="#3b82f6" />
-                  <path d="M35 22H48V62A16 16 0 0 1 16 62V51L29 55V62A3 3 0 0 0 35 62Z" fill="#3b82f6" />
-                  <path fillRule="evenodd" d="M50 22H70A17 17 0 0 1 70 56H63V78H50ZM63 35H70A4 4 0 0 1 70 43H63Z" fill="#fff" />
-                </g>
-              </svg>
+              <img src="/logo-mark-dark.svg" alt="" className="orbit__mark" width={120} height={120} />
               <small>idea → launch → support</small>
             </div>
           </div>

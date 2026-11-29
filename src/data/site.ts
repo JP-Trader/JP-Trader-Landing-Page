@@ -1,7 +1,7 @@
 import type { IconName } from '../components/Icon';
 
 export const company = {
-  name: 'JP Trader',
+  name: 'JPTrader',
   website: 'https://jptrader.in/',
   email: 'info@jptrader.in',
   phone: '+91 99947 75475',

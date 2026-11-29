@@ -1,6 +1,6 @@
-# JP Trader Landing Page
+# JPTrader Landing Page
 
-Responsive landing page for JP Trader (https://jptrader.in/). Built with React, TypeScript and Vite.
+Responsive landing page for JPTrader (https://jptrader.in/). Built with React, TypeScript and Vite.
 
 ```bash
 npm install
