@@ -24,7 +24,7 @@ export default function Header() {
             </a>
           ))}
           <a href="#contact" className="btn btn--primary btn--sm" onClick={() => setOpen(false)}>
-            Start Your Project
+            Book a Free Call
           </a>
         </nav>
         <button

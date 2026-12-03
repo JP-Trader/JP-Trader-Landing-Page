@@ -1,7 +1,9 @@
-import { useState, type ChangeEvent, type FormEvent } from 'react';
+import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
 import { inquiryTopics } from '../data/site';
 import { submitInquiry } from '../lib/submit';
 import { validateInquiry, type InquiryErrors, type InquiryValues } from '../lib/validation';
+
+export const TOPIC_EVENT = 'jpt:inquiry-topic';
 
 const empty: InquiryValues = { name: '', email: '', phone: '', service: '', message: '', website: '' };
 
@@ -11,6 +13,16 @@ export default function ContactForm() {
   const [values, setValues] = useState<InquiryValues>(empty);
   const [errors, setErrors] = useState<InquiryErrors>({});
   const [status, setStatus] = useState<Status>('idle');
+
+  // Offer buttons dispatch this event so the form opens with that offer already selected.
+  useEffect(() => {
+    const onTopic = (e: Event) => {
+      const topic = (e as CustomEvent<string>).detail;
+      if (inquiryTopics.includes(topic)) setValues((v) => ({ ...v, service: topic }));
+    };
+    window.addEventListener(TOPIC_EVENT, onTopic);
+    return () => window.removeEventListener(TOPIC_EVENT, onTopic);
+  }, []);
 
   const onChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;

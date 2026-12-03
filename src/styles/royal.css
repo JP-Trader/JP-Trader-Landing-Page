@@ -108,3 +108,19 @@ a { color: var(--gold); }
 /* CTA button: solid gold like the primary buttons */
 .btn--light { background: var(--gold-grad); color: var(--navy-900); box-shadow: 0 10px 30px -12px rgba(214, 180, 111, .7); }
 .btn--light:hover { background: linear-gradient(135deg, #fff1cc 0%, #e3c482 45%, #b88a3e 75%, #f3dfa8 100%); }
+
+/* lead offers */
+.offers { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+.offer { display: flex; flex-direction: column; padding: 2rem; background: rgba(247, 231, 189, .03); border-color: rgba(214, 180, 111, .35); }
+.offer h3 { font-size: 1.7rem; margin-bottom: .35em; }
+.offer h4 { font-family: 'Cinzel', Georgia, serif; font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin: 1.4rem 0 .7rem; }
+.offer .offer__pitch { color: var(--text); font-size: 1.05rem; margin-bottom: .8rem; }
+.offer .offer__for strong { color: var(--ivory); }
+.offer__foot { margin-top: auto; padding-top: 1.6rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--glass-line); margin-block-start: 1.6rem; }
+.offer__price { font-family: 'Cinzel', Georgia, serif; font-size: .8rem; letter-spacing: .12em; color: var(--gold-hi); }
+
+/* tick lists (offers, founder) */
+.ticks { display: grid; gap: .65rem; }
+.ticks li { display: flex; gap: .65rem; align-items: flex-start; color: var(--text-soft); }
+.ticks li svg { flex: none; margin-top: .3rem; color: var(--gold); }
+@media (max-width: 560px) { .offer { padding: 1.4rem; } .offer__foot .btn { width: 100%; justify-content: center; } }

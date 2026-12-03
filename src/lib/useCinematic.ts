@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const REVEAL = '.section__head, .about > *, .card, .stack > li, .steps li, .contact > *, .cta__inner > *, .hero__copy > *, .hero__visual';
+const REVEAL = '.section__head, .about > *, .card, .stack > li, .steps li, .contact > *, .cta__inner > *, .hero__copy > *, .hero__visual, .ticks > li';
 
 /**
  * Scroll-driven motion: reveal-on-scroll with stagger, scroll progress,

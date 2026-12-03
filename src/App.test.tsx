@@ -5,11 +5,33 @@ import App from './App';
 describe('App', () => {
   it('renders the hero headline and both CTAs', () => {
     render(<App />);
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Building Smart Applications. Powering Digital Growth.',
-    );
-    expect(screen.getByRole('link', { name: /Explore Our Services/ })).toHaveAttribute('href', '#services');
-    expect(screen.getAllByRole('link', { name: 'Start Your Project' }).length).toBeGreaterThan(0);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Lower cloud bills. Safer, faster releases.');
+    expect(screen.getByRole('link', { name: /See Our Offers/ })).toHaveAttribute('href', '#offers');
+    expect(screen.getAllByRole('link', { name: 'Book a Free Call' }).length).toBeGreaterThan(0);
+  });
+
+  it('shows the two lead offers with a fixed-quote promise and no prices', () => {
+    render(<App />);
+    const section = document.getElementById('offers')!;
+    expect(section.querySelectorAll('article')).toHaveLength(2);
+    expect(section).toHaveTextContent('AWS Cost & Security Health Check');
+    expect(section).toHaveTextContent('DevOps + Security Pipeline Setup');
+    expect(section).toHaveTextContent('Fixed quote within 24 hours');
+    expect(section.textContent).not.toMatch(/₹|\$\d/);
+  });
+
+  it('preselects the inquiry topic when an offer button is clicked', async () => {
+    render(<App />);
+    const buttons = screen.getAllByRole('link', { name: /Book a free call/ });
+    await userEvent.click(buttons[0]);
+    expect(screen.getByLabelText('I am interested in *')).toHaveValue('AWS Cost & Security Health Check');
+  });
+
+  it('has a founder section without a personal name', () => {
+    render(<App />);
+    const section = document.getElementById('founder')!;
+    expect(section).toHaveTextContent('DevOps & security engineer');
+    expect(section.textContent).not.toMatch(/Darvin|Xavier/i);
   });
 
   it('lists all nine services', () => {

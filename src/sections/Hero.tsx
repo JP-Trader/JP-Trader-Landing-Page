@@ -34,20 +34,20 @@ export default function Hero() {
       </div>
       <div className="container hero__inner">
         <div className="hero__copy">
-          <p className="eyebrow eyebrow--light">Software · Mobile · QA · DevOps · AI · Security</p>
+          <p className="eyebrow eyebrow--light">Cloud · DevOps · Security · AI · Apps</p>
           <h1 id="hero-title">
-            Building Smart Applications. <span className="grad">Powering Digital Growth.</span>
+            Lower cloud bills. <span className="grad">Safer, faster releases.</span>
           </h1>
           <p className="hero__lead">
-            JPTrader designs, builds, deploys and maintains web and mobile applications, backed by QA
-            and DevOps solutions, and integrates AI agents that automate your everyday processes —
-            with application security as a focus on every project.
+            JPTrader finds the waste and the security gaps in your AWS account, and builds CI/CD pipelines
+            with security checks built in. We also build web and mobile apps and AI agents that automate
+            your everyday processes.
           </p>
           <div className="hero__cta">
-            <a href="#services" className="btn btn--primary">
-              Explore Our Services <Icon name="arrow" size={18} />
+            <a href="#offers" className="btn btn--primary">
+              See Our Offers <Icon name="arrow" size={18} />
             </a>
-            <a href="#contact" className="btn btn--ghost">Start Your Project</a>
+            <a href="#contact" className="btn btn--ghost">Book a Free Call</a>
           </div>
         </div>
         <div className="hero__visual" aria-hidden="true">
@@ -63,7 +63,7 @@ export default function Hero() {
           <p className="mock__note">Every solution we provide, in one orbit.</p>
         </div>
       </div>
-      <a href="#about" className="scroll-hint" aria-label="Scroll to About section"><span /></a>
+      <a href="#offers" className="scroll-hint" aria-label="Scroll to offers"><span /></a>
     </section>
   );
 }

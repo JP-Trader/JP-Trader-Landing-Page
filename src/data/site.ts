@@ -10,11 +10,11 @@ export const company = {
 };
 
 export const navLinks = [
-  { label: 'About', href: '#about' },
+  { label: 'Offers', href: '#offers' },
   { label: 'Services', href: '#services' },
+  { label: 'Who You Work With', href: '#founder' },
   { label: 'Tech Stack', href: '#stack' },
   { label: 'Process', href: '#process' },
-  { label: 'Why Us', href: '#why' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -74,7 +74,76 @@ export const reasons: Card[] = [
   { title: 'Technical Support', icon: 'headset', description: 'Responsive help for fixes, upgrades and questions.' },
 ];
 
+export interface Offer {
+  id: string;
+  title: string;
+  icon: IconName;
+  pitch: string;
+  forWho: string;
+  includes: string[];
+  youGet: string[];
+  /** Inquiry topic preselected when the visitor clicks this offer's button. */
+  topic: string;
+}
+
+/** Fixed-scope lead offers. Shown above the full service list. No prices: a fixed quote follows a free call. */
+export const offers: Offer[] = [
+  {
+    id: 'aws-check',
+    title: 'AWS Cost & Security Health Check',
+    icon: 'chart',
+    pitch: 'Find out where your AWS bill is leaking money and where your account is exposed, then get a clear plan to fix both.',
+    forWho: 'Startups and SMBs running production on AWS who feel the bill is too high or have never had a security review.',
+    includes: [
+      'Read-only review using an IAM role you control and can revoke at any time',
+      'Cost: idle and oversized resources, Savings Plans / Reserved Instance coverage, storage, snapshots and data-transfer waste',
+      'Security: CIS AWS Foundations checks, public S3 buckets and open security groups, IAM and access-key hygiene, logging and threat-detection coverage',
+    ],
+    youGet: [
+      'A prioritised report with estimated monthly savings and step-by-step fixes',
+      'A walkthrough call with your team',
+      'Optional: we implement the fixes for you',
+    ],
+    topic: 'AWS Cost & Security Health Check',
+  },
+  {
+    id: 'devsecops',
+    title: 'DevOps + Security Pipeline Setup',
+    icon: 'devops',
+    pitch: 'Ship faster without shipping vulnerabilities: an automated build, test and deploy pipeline with security checks built in.',
+    forWho: 'Product teams still deploying by hand, or with a pipeline that has no security scanning.',
+    includes: [
+      'CI/CD on GitHub Actions, GitLab CI or Jenkins, with Docker builds and deployment to AWS or Kubernetes',
+      'Security gates: SAST (Semgrep), dependency and container scanning (Trivy / Snyk), secrets detection',
+      'Infrastructure as code with Terraform, plus monitoring with Prometheus and Grafana',
+    ],
+    youGet: [
+      'A working pipeline in your own repository and cloud account',
+      'Documentation and a handover session for your team',
+      'Optional: ongoing support and maintenance',
+    ],
+    topic: 'DevOps + Security Pipeline Setup',
+  },
+];
+
+/** Founder profile, deliberately without a personal name or employer/client names. */
+export const founder = {
+  heading: 'Led by a hands-on DevOps & security engineer',
+  intro:
+    'JPTrader is led by an engineer with 2+ years of hands-on work running production cloud systems for enterprise clients. You work directly with the person doing the work: no account managers, no hand-offs.',
+  skills: [
+    'AWS and Azure: production infrastructure, IAM, networking and cost control',
+    'Kubernetes (EKS) and Helm deployments',
+    'CI/CD with GitHub Actions, GitLab CI and Jenkins; Terraform',
+    'Monitoring and logging with Prometheus, Grafana and Loki',
+    'Cloud security posture reviews, SIEM and endpoint security tooling',
+    'AI agents and automation built on the Claude API and MCP',
+  ],
+};
+
 export const inquiryTopics = [
+  'AWS Cost & Security Health Check',
+  'DevOps + Security Pipeline Setup',
   'Web Application',
   'iOS App',
   'Android App',

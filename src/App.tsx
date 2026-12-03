@@ -4,7 +4,9 @@ import { useCinematic } from './lib/useCinematic';
 import About from './sections/About';
 import CallToAction from './sections/CallToAction';
 import Contact from './sections/Contact';
+import Founder from './sections/Founder';
 import Hero from './sections/Hero';
+import Offers from './sections/Offers';
 import Platforms from './sections/Platforms';
 import Process from './sections/Process';
 import Services from './sections/Services';
@@ -19,8 +21,10 @@ export default function App() {
       <Header />
       <main id="main">
         <Hero />
-        <About />
+        <Offers />
         <Services />
+        <Founder />
+        <About />
         <Platforms />
         <Process />
         <WhyChoose />
