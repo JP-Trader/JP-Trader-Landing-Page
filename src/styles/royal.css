@@ -1,5 +1,5 @@
 /* ===== Royal theme (loaded last) =====
-   Matches the R3 logo: deep royal navy, champagne gold, ivory.
+   Matches the Porvaxen logo: deep royal navy, champagne gold, ivory.
    Headings in Cormorant Garamond, small labels in Cinzel (the logo's lettering).
    To go back to the blue theme, remove the royal.css import in main.tsx. */
 
@@ -96,7 +96,7 @@ a { color: var(--gold); }
 
 /* footer and mobile menu */
 .footer { background: #040a15; border-top-color: var(--glass-line); }
-@media (max-width: 860px) { .nav { background: #060f1f; } }
+@media (max-width: 1080px) { .nav { background: #060f1f; } }
 
 /* footer text in warm ivory tones, gold on hover */
 .footer { color: #a49c8d; }

@@ -87,7 +87,7 @@ h1, h2, h3 { color: var(--white); }
 @keyframes wheel { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(14px); } }
 
 @media (max-width: 960px) { .hero { min-height: auto; padding: 7rem 0 4rem; } .orbit { width: min(380px, 92vw); } .scroll-hint { display: none; } }
-@media (max-width: 860px) { .nav { background: #071530; border-bottom-color: var(--glass-line); } .nav a:not(.btn) { border-bottom-color: var(--glass-line); } }
+@media (max-width: 1080px) { .nav { background: #071530; border-bottom-color: var(--glass-line); } .nav a:not(.btn) { border-bottom-color: var(--glass-line); } }
 @media (prefers-reduced-motion: reduce) {
   .aurora, .hero__grid, .scroll-hint span { animation: none !important; }
   .orbit__ring, .orbit__node span, .orbit__core, .orbit__halo { opacity: 1; animation: none !important; }
