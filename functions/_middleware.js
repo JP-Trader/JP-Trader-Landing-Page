@@ -26,6 +26,9 @@ function csp(nonce) {
 
 export const onRequest = async ({ request, next }) => {
   const url = new URL(request.url);
+  if (url.hostname === "jptrader.in" || url.hostname === "www.jptrader.in") {
+    return Response.redirect(`https://${CANONICAL}/`, 301);
+  }
   if (url.hostname.endsWith(".pages.dev")) {
     url.hostname = CANONICAL;
     url.port = "";
