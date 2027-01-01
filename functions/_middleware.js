@@ -1,7 +1,7 @@
-// Send anyone who reaches the site through its *.pages.dev address to jptrader.in.
-// The pages.dev hostname is not behind the jptrader.in zone, so it skips the WAF rules,
+// Send anyone who reaches the site through its *.pages.dev address to porvaxen.com.
+// The pages.dev hostname is not behind the porvaxen.com zone, so it skips the WAF rules,
 // rate limits and security headers; the redirect makes every visitor go through them.
-const CANONICAL = "jptrader.in";
+const CANONICAL = "porvaxen.com";
 
 // Content-Security-Policy for HTML pages: the browser runs only this site's own scripts, Cloudflare Web
 // Analytics, and scripts carrying this response's nonce. Cloudflare's edge puts that nonce on the inline

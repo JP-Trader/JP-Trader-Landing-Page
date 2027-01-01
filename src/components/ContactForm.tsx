@@ -3,7 +3,7 @@ import { inquiryTopics } from '../data/site';
 import { submitInquiry } from '../lib/submit';
 import { validateInquiry, type InquiryErrors, type InquiryValues } from '../lib/validation';
 
-export const TOPIC_EVENT = 'jpt:inquiry-topic';
+export const TOPIC_EVENT = 'porvaxen:inquiry-topic';
 
 const empty: InquiryValues = { name: '', email: '', phone: '', service: '', message: '', website: '' };
 
@@ -117,7 +117,7 @@ export default function ContactForm() {
       <div aria-live="polite" className="form__status">
         {status === 'sent' && <p className="ok">Thank you. Your inquiry has been sent and we will get back to you.</p>}
         {status === 'mailto' && <p className="ok">Your email app should now open with your inquiry. Please press send there to complete it.</p>}
-        {status === 'error' && <p className="bad">Something went wrong. Please try again or email info@jptrader.in directly.</p>}
+        {status === 'error' && <p className="bad">Something went wrong. Please try again or email info@porvaxen.com directly.</p>}
       </div>
     </form>
   );

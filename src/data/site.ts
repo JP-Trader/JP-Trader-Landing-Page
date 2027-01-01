@@ -1,9 +1,9 @@
 import type { IconName } from '../components/Icon';
 
 export const company = {
-  name: 'JPTrader',
-  website: 'https://jptrader.in/',
-  email: 'info@jptrader.in',
+  name: 'Porvaxen',
+  website: 'https://porvaxen.com/',
+  email: 'info@porvaxen.com',
   phone: '+91 99947 75475',
   phoneHref: 'tel:+919994775475',
   address: '26/C, Thangaraj Layout, East Shanmugapuram, Villupuram, Tamil Nadu, India 605602',
@@ -130,7 +130,7 @@ export const offers: Offer[] = [
 export const founder = {
   heading: 'Led by a hands-on DevOps & security engineer',
   intro:
-    'JPTrader is led by an engineer with 2+ years of hands-on work running production cloud systems for enterprise clients. You work directly with the person doing the work: no account managers, no hand-offs.',
+    'Porvaxen is led by an engineer with 2+ years of hands-on work running production cloud systems for enterprise clients. You work directly with the person doing the work: no account managers, no hand-offs.',
   skills: [
     'AWS and Azure: production infrastructure, IAM, networking and cost control',
     'Kubernetes (EKS) and Helm deployments',

@@ -18,8 +18,8 @@ describe('submitInquiry', () => {
     vi.restoreAllMocks();
   });
 
-  it('posts to Web3Forms with the access key when VITE_WEB3FORMS_KEY is set', async () => {
-    vi.stubEnv('VITE_WEB3FORMS_KEY', 'test-key');
+  it('posts to Web3Forms with the access key when VITE_PORVAXEN_WEB3FORMS_KEY is set', async () => {
+    vi.stubEnv('VITE_PORVAXEN_WEB3FORMS_KEY', 'test-key');
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(okResponse());
 
     await expect(submitInquiry(inquiry)).resolves.toBe('sent');
@@ -37,7 +37,7 @@ describe('submitInquiry', () => {
   });
 
   it('fails when Web3Forms reports success: false', async () => {
-    vi.stubEnv('VITE_WEB3FORMS_KEY', 'bad-key');
+    vi.stubEnv('VITE_PORVAXEN_WEB3FORMS_KEY', 'bad-key');
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(okResponse({ success: false, message: 'Invalid key' }));
 
     await expect(submitInquiry(inquiry)).rejects.toThrow('Invalid key');

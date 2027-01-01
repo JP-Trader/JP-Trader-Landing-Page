@@ -1,7 +1,7 @@
 import Icon from '../components/Icon';
 import { services, type Card } from '../data/site';
 
-/** Our services orbit the JPTrader core: the first three (what we build) inside, the rest outside. */
+/** Our services orbit the Porvaxen core: the first three (what we build) inside, the rest outside. */
 const inner = services.slice(0, 3);
 const outer = services.slice(3);
 
@@ -39,7 +39,7 @@ export default function Hero() {
             Lower cloud bills. <span className="grad">Safer, faster releases.</span>
           </h1>
           <p className="hero__lead">
-            JPTrader finds the waste and the security gaps in your AWS account, and builds CI/CD pipelines
+            Porvaxen finds the waste and the security gaps in your AWS account, and builds CI/CD pipelines
             with security checks built in. We also build web and mobile apps and AI agents that automate
             your everyday processes.
           </p>

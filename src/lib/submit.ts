@@ -7,12 +7,12 @@ const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 
 /**
  * Delivers the inquiry straight to the company inbox, trying in order:
- *  1. Web3Forms, when VITE_WEB3FORMS_KEY is set (free relay to info@jptrader.in).
+ *  1. Web3Forms, when VITE_PORVAXEN_WEB3FORMS_KEY is set (free relay to info@porvaxen.com).
  *  2. A custom VITE_FORM_ENDPOINT that accepts the fields as JSON.
  *  3. The visitor's own email client, so no inquiry is silently lost.
  */
 export async function submitInquiry(v: InquiryValues): Promise<SubmitResult> {
-  const web3formsKey = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined;
+  const web3formsKey = import.meta.env.VITE_PORVAXEN_WEB3FORMS_KEY as string | undefined;
   const endpoint = import.meta.env.VITE_FORM_ENDPOINT as string | undefined;
   const { name, email, phone, service, message } = v;
   const payload = { name, email, phone, service, message };
@@ -21,7 +21,7 @@ export async function submitInquiry(v: InquiryValues): Promise<SubmitResult> {
     await post(WEB3FORMS_ENDPOINT, {
       access_key: web3formsKey,
       subject: `Inquiry: ${service}`,
-      from_name: `${name} via jptrader.in`,
+      from_name: `${name} via porvaxen.com`,
       replyto: email,
       ...payload,
     });

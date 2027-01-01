@@ -49,7 +49,7 @@ describe('App', () => {
 
   it('exposes company contact links', () => {
     render(<App />);
-    expect(screen.getAllByRole('link', { name: 'info@jptrader.in' })[0]).toHaveAttribute('href', 'mailto:info@jptrader.in');
+    expect(screen.getAllByRole('link', { name: 'info@porvaxen.com' })[0]).toHaveAttribute('href', 'mailto:info@porvaxen.com');
     expect(screen.getAllByRole('link', { name: '+91 99947 75475' })[0]).toHaveAttribute('href', 'tel:+919994775475');
   });
 

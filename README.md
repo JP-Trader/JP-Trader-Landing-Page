@@ -1,6 +1,6 @@
-# JPTrader Landing Page
+# Porvaxen Landing Page
 
-Responsive landing page for JPTrader (https://jptrader.in/). Built with React, TypeScript and Vite.
+Responsive landing page for Porvaxen (https://porvaxen.com/). Built with React, TypeScript and Vite.
 
 ```bash
 npm install

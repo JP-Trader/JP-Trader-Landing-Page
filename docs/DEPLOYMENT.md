@@ -4,7 +4,7 @@
 
 ```bash
 npm ci
-cp .env.example .env     # set VITE_WEB3FORMS_KEY (see below)
+cp .env.example .env     # set VITE_PORVAXEN_WEB3FORMS_KEY (see below)
 npm run test
 npm run build            # outputs static files to dist/
 ```
@@ -12,17 +12,17 @@ npm run build            # outputs static files to dist/
 `dist/` is a static site. Host it on any static host: Cloudflare Pages (current), Nginx/Apache on a VPS, Netlify, Vercel, S3 + CloudFront, or Azure Static Web Apps.
 
 ### Cloudflare Pages (current hosting)
-The project `jp-trader-landing-page` is connected to this GitHub repo; every push to `main` builds and deploys automatically (about 20 seconds), and `jptrader.in` / `www.jptrader.in` are attached as custom domains.
+The project `jp-trader-landing-page` is connected to this GitHub repo; every push to `main` builds and deploys automatically (about 20 seconds), with `porvaxen.com` as the canonical domain.
 
 | Setting | Value |
 |---|---|
 | Build command | `npm run build` (never `npm run dev` — a dev server never exits and the build hangs until Cloudflare's 20-minute timeout) |
 | Build output directory | `dist` |
-| Environment variables (Production) | `NODE_VERSION=20`, `VITE_WEB3FORMS_KEY=<key>` |
+| Environment variables (Production) | `NODE_VERSION=20`, `VITE_PORVAXEN_WEB3FORMS_KEY=<key>` |
 
 Manual deploy without waiting for a build (needs `npx wrangler login` once):
 ```bash
-VITE_WEB3FORMS_KEY=<key> npm run build
+VITE_PORVAXEN_WEB3FORMS_KEY=<key> npm run build
 npx wrangler pages deploy dist --project-name jp-trader-landing-page --branch main
 ```
 
@@ -32,8 +32,8 @@ The page has no client-side routes, so no rewrite rules are needed. Serve `index
 ### Nginx example
 ```nginx
 server {
-  server_name jptrader.in www.jptrader.in;
-  root /var/www/jptrader/dist;
+  server_name porvaxen.com www.porvaxen.com;
+  root /var/www/porvaxen/dist;
   index index.html;
   add_header X-Content-Type-Options nosniff;
   add_header Referrer-Policy strict-origin-when-cross-origin;
@@ -45,10 +45,10 @@ Enable HTTPS (for example with Let's Encrypt) before going live.
 ### Hosting on GoDaddy (cPanel / Linux shared hosting)
 1. Run `npm run build` on your computer. GoDaddy shared hosting does not need Node; you upload the built files only.
 2. Log in to GoDaddy > **My Products** > your hosting plan > **cPanel Admin** > **File Manager**.
-3. Open `public_html` (or the add-on domain's folder if jptrader.in is not the primary domain). Remove the default `index.html`/`coming soon` file.
+3. Open `public_html` (or the add-on domain's folder if porvaxen.com is not the primary domain). Remove the default `index.html`/`coming soon` file.
 4. Upload the **contents** of `dist/` (not the `dist` folder itself): `index.html`, `assets/`, `favicon.svg`, `robots.txt`, `sitemap.xml`. Zipping `dist/*`, uploading and using **Extract** is fastest.
 5. Point the domain: if the domain is registered at GoDaddy and attached to this hosting plan, it works automatically. Otherwise set the A record to the hosting IP shown in cPanel.
-6. Enable HTTPS: cPanel > **SSL/TLS Status** > run **AutoSSL** (or install the SSL included with your plan), then confirm https://jptrader.in/ loads.
+6. Enable HTTPS: cPanel > **SSL/TLS Status** > run **AutoSSL** (or install the SSL included with your plan), then confirm https://porvaxen.com/ loads.
 7. Optional `.htaccess` in `public_html` to force HTTPS and cache assets:
 ```apache
 RewriteEngine On
@@ -60,24 +60,24 @@ RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
   ExpiresByType application/javascript "access plus 1 year"
 </IfModule>
 ```
-Set `VITE_WEB3FORMS_KEY` (or `VITE_FORM_ENDPOINT`) **before** building; it is baked into the files. For a form without a third-party service, use a small PHP script on the same host and point the endpoint at it.
+Set `VITE_PORVAXEN_WEB3FORMS_KEY` (or `VITE_FORM_ENDPOINT`) **before** building; it is baked into the files. For a form without a third-party service, use a small PHP script on the same host and point the endpoint at it.
 To update the site later, rebuild and re-upload `dist/`.
 
 ## 2. Inquiry form
-The site is static, so a small relay service delivers inquiries to `info@jptrader.in`.
+The site is static, so a small relay service delivers inquiries to `info@porvaxen.com`.
 
 **Web3Forms (current setup, free):**
-1. Go to https://web3forms.com, enter `info@jptrader.in` and click *Create Access Key*. The key is emailed to that inbox.
-2. In Cloudflare Pages > `jp-trader-landing-page` > Settings > Environment variables, set `VITE_WEB3FORMS_KEY` for Production (and Preview if you want previews to send).
+1. Go to https://web3forms.com, enter `info@porvaxen.com` and click *Create Access Key*. The key is emailed to that inbox.
+2. In Cloudflare Pages > `jp-trader-landing-page` > Settings > Environment variables, set `VITE_PORVAXEN_WEB3FORMS_KEY` for Production (and Preview if you want previews to send).
 3. Retry the latest deployment (or push to `main`). Submit a test inquiry and confirm it arrives.
 The key is public by design (it ships in the browser bundle) and only allows sending to the address it was created for. Web3Forms honours the form's honeypot field and offers reCAPTCHA/hCaptcha if spam becomes a problem.
 
 **Alternative:** set `VITE_FORM_ENDPOINT` to any endpoint that accepts a JSON `POST` with `name, email, phone, service, message` (Formspree, a serverless function, or your own API). Add server-side validation, rate limiting and spam protection there; client validation is only a convenience.
 
-If neither is set, the form opens the visitor's email client addressed to `info@jptrader.in`.
+If neither is set, the form opens the visitor's email client addressed to `info@porvaxen.com`.
 
 ## 3. Before launch checklist
-- [ ] Confirm domain DNS and HTTPS for https://jptrader.in/
+- [ ] Confirm domain DNS and HTTPS for https://porvaxen.com/
 - [ ] Verify canonical URL, `sitemap.xml` and `robots.txt` match the live domain
 - [ ] Submit a real test inquiry and confirm it is received
 - [ ] Run Lighthouse (Performance, Accessibility, SEO) on the deployed URL

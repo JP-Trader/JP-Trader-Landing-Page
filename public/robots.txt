@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://jptrader.in/sitemap.xml
+Sitemap: https://porvaxen.com/sitemap.xml
