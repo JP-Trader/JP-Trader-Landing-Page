@@ -53,8 +53,8 @@ export default function Hero() {
         <div className="hero__visual" aria-hidden="true">
           <div className="orbit">
             <span className="orbit__halo" />
-            <Ring items={outer} className="orbit__ring--outer" start={-45} />
-            <Ring items={inner} className="orbit__ring--inner" start={-90} />
+            <Ring items={outer} className="orbit__ring--outer" start={30} />
+            <Ring items={inner} className="orbit__ring--inner" />
             <div className="orbit__core">
               <img src="/porvaxen-icon.png" alt="" className="orbit__mark" width={120} height={120} />
               <small>idea → launch → support</small>

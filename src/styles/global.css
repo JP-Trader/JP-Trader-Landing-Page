@@ -47,13 +47,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .header { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .header__inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
 .logo { display: inline-flex; align-items: center; line-height: 1; text-decoration: none; }
-.logo__img { display: block; width: min(220px, 62vw); height: auto; mix-blend-mode: screen; }
-.orbit__mark { mix-blend-mode: screen; }
+.logo__img { display: block; width: min(220px, 62vw); height: auto; }
+.logo__img, .orbit__mark { filter: url("#porvaxen-ink"); }
 .footer .logo { color: var(--white); }
 .nav { display: flex; align-items: center; gap: 1.5rem; }
 .nav a:not(.btn) { color: var(--muted); text-decoration: none; font-weight: 500; }
 .nav a:not(.btn):hover { color: var(--blue-600); }
-.nav .btn { color: var(--white); }
 .nav-toggle { display: none; background: none; border: 0; color: var(--navy-900); padding: .5rem; cursor: pointer; }
 
 /* Hero */
@@ -72,6 +71,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .orbit__ring--outer { inset: 4%; }
 .orbit__node { position: absolute; inset: 0; rotate: var(--a); }
 .orbit__node > i { position: absolute; top: 0; left: 50%; width: 0; height: 0; rotate: calc(-1 * var(--a)); font-style: normal; }
+.orbit__ring--inner .orbit__node:first-child > i { top: 13px; }
 .orbit__node span { position: absolute; top: 0; left: 0; translate: -50% -50%; display: inline-flex; align-items: center; gap: .4rem; padding: .45rem .8rem; border-radius: 99px; white-space: nowrap; font-size: .8rem; font-weight: 600; color: #dbeafe; background: rgba(10, 31, 68, .85); border: 1px solid rgba(255, 255, 255, .16); box-shadow: 0 12px 30px -14px #000; }
 .orbit__node svg { color: var(--blue-400); }
 .orbit__core { position: absolute; top: 50%; left: 50%; width: 34%; aspect-ratio: 1; transform: translate(-50%, -50%); display: grid; place-content: center; justify-items: center; gap: .15rem; border-radius: 50%; text-align: center; background: linear-gradient(160deg, #10306b, #0a1f44); border: 1px solid rgba(147, 197, 253, .35); box-shadow: 0 0 0 10px rgba(59, 130, 246, .08), 0 0 60px rgba(59, 130, 246, .35), 0 30px 60px -30px #000; }

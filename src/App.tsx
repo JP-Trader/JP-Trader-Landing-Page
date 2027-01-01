@@ -16,6 +16,17 @@ export default function App() {
   useCinematic();
   return (
     <>
+      {/* Key out the navy canvas without changing the supplied artwork. */}
+      <svg width="0" height="0" aria-hidden="true" style={{ position: 'absolute' }}>
+        <defs>
+          <filter id="porvaxen-ink" colorInterpolationFilters="sRGB">
+            <feColorMatrix values="1 0 0 0 0
+                                   0 1.04 0 0 0
+                                   0 0 1.12 0 0
+                                   1.6 0 0 0 -0.08" />
+          </filter>
+        </defs>
+      </svg>
       <div className="progress" aria-hidden="true" />
       <a href="#main" className="skip">Skip to content</a>
       <Header />
