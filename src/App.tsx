@@ -9,6 +9,7 @@ import Hero from './sections/Hero';
 import Offers from './sections/Offers';
 import Platforms from './sections/Platforms';
 import Process from './sections/Process';
+import Projects from './sections/Projects';
 import Services from './sections/Services';
 import WhyChoose from './sections/WhyChoose';
 
@@ -34,6 +35,7 @@ export default function App() {
         <Hero />
         <Offers />
         <Services />
+        <Projects />
         <Founder />
         <About />
         <Platforms />

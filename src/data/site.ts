@@ -12,6 +12,7 @@ export const company = {
 export const navLinks = [
   { label: 'Offers', href: '#offers' },
   { label: 'Services', href: '#services' },
+  { label: 'Projects', href: '#projects' },
   { label: 'Who You Work With', href: '#founder' },
   { label: 'Tech Stack', href: '#stack' },
   { label: 'Process', href: '#process' },

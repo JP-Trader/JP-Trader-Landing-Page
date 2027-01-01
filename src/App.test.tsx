@@ -40,6 +40,17 @@ describe('App', () => {
     expect(section.querySelectorAll('article')).toHaveLength(9);
   });
 
+  it('links to both projects from the section shared by header and footer navigation', () => {
+    render(<App />);
+    const links = screen.getAllByRole('link', { name: 'Projects' });
+    expect(links).toHaveLength(2);
+    for (const link of links) expect(link).toHaveAttribute('href', '#projects');
+    const projects = document.querySelectorAll('#projects a');
+    expect(projects).toHaveLength(2);
+    expect(projects[0]).toHaveAttribute('href', 'https://creepooling.jptrader.in/');
+    expect(projects[1]).toHaveAttribute('href', 'https://rewinmarketing.jptrader.in/');
+  });
+
   it('renders the tech stack grouped by layer', () => {
     render(<App />);
     const section = document.getElementById('stack')!;

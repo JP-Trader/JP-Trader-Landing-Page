@@ -116,6 +116,14 @@ a { color: var(--gold); }
 .btn--light { background: var(--gold-grad); color: var(--navy-900); box-shadow: 0 10px 30px -12px rgba(214, 180, 111, .7); }
 .btn--light:hover { background: linear-gradient(135deg, #fff1cc 0%, #e3c482 45%, #b88a3e 75%, #f3dfa8 100%); }
 
+.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1.5rem; }
+.project { display: flex; flex-direction: column; }
+.project img { width: 100%; height: auto; border-radius: 8px; margin-bottom: 1.5rem; }
+.project h3 { font-size: 1.8rem; }
+.project a { margin-top: auto; padding-top: 1.25rem; align-self: flex-start; color: var(--gold-hi); font-weight: 600; }
+.project a:hover { color: white; }
+@media (min-width: 1081px) and (max-width: 1199px) { .nav { gap: .85rem; } }
+
 /* lead offers */
 .offers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 1.5rem; }
 .offer { display: flex; flex-direction: column; padding: 2rem; background: rgba(247, 231, 189, .03); border-color: rgba(214, 180, 111, .35); }
